@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Educational Resources</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f9f9f9;
+      color: #333;
+    }
+
+    header {
+      background: #2563eb;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+    }
+
+    #searchBox {
+      margin-top: 10px;
+      padding: 8px;
+      width: 60%;
+      border-radius: 5px;
+      border: none;
+      font-size: 16px;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 20px auto;
+      padding: 0 15px;
+
+      /* ✅ side-by-side layout */
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    .card {
+      flex: 1 1 220px;   /* min width 220px */
+      max-width: 250px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      margin: 5px 0;
+    }
+
+    .card a {
+      text-decoration: none;
+      color: #2563eb;
+      font-weight: bold;
+    }
+
+    .card a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #eee;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>📘 Educational Resources</h1>
+    <p>Explore useful websites for learning and practice.</p>
+    <input type="text" id="searchBox" placeholder="🔍 Search resources...">
+  </header>
+
+  <main id="resourceList">
+
+    <div class="card">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.rKwNIAjh6G7AUNucYkWrzgAAAA?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Khan Academy">
+      <h3><a href="https://www.khanacademy.org/" target="_blank">Khan Academy</a></h3>
+      <p>Free lessons in math, science, coding, and more.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/4/43/GeeksforGeeks.svg" alt="GeeksforGeeks">
+      <h3><a href="https://www.geeksforgeeks.org/" target="_blank">GeeksforGeeks</a></h3>
+      <p>Articles and guides on programming and DSA.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://www.tutorialspoint.com/images/tp-logo-diamond.png" alt="TutorialsPoint">
+      <h3><a href="https://www.tutorialspoint.com/" target="_blank">TutorialsPoint</a></h3>
+      <p>Simple tutorials on many technical topics.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/0a/LeetCode_Logo_black_with_text.svg" alt="LeetCode">
+      <h3><a href="https://leetcode.com/" target="_blank">LeetCode</a></h3>
+      <p>Practice coding problems for interviews.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://tse4.mm.bing.net/th/id/OIP.NoOWsQHvwHa7X_o8dR-MvAAAAA?pid=ImgDet&w=150&h=128&c=7&dpr=1.5&o=7&rm=3" alt="HackerRank">
+      <h3><a href="https://www.hackerrank.com/" target="_blank">HackerRank</a></h3>
+      <p>Challenges to improve coding and problem-solving skills.</p>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Educational Resources Page</p>
+  </footer>
+
+  <script>
+    // ✅ Simple search filter
+    document.getElementById("searchBox").addEventListener("keyup", function() {
+      let filter = this.value.toLowerCase();
+      let cards = document.querySelectorAll(".card");
+
+      cards.forEach(card => {
+        let text = card.innerText.toLowerCase();
+        card.style.display = text.includes(filter) ? "flex" : "none";
+      });
+    });
+  </script>
+
+</body>
+</html>
